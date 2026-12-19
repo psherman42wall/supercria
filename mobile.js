@@ -1,7 +1,7 @@
 
 // ============================================
-// SUPER CRIA 0.22.0
-// MOBILE EDITION
+// SUPER CRIA 0.22.1
+// ANALOG MOBILE
 // ============================================
 
 (function () {
@@ -9,81 +9,277 @@
     "use strict";
 
     const raiz = document.documentElement;
-
-    const container = document.getElementById(
-        "game-container"
-    );
-
+    const container = document.getElementById("game-container");
     const menu = document.getElementById("menu");
 
-    const controles = document.getElementById(
-        "controls"
-    );
-
-    let mobile = false;
-    let pausadoPorRotacao = false;
-    let ignorarRotacao = false;
-
-    // ========================================
-    // IDENTIFICAR DISPOSITIVO
-    // ========================================
-
-    function detectarMobile() {
-
-        const toque =
-
-            navigator.maxTouchPoints > 0;
-
-        const ponteiro = window.matchMedia(
-
-            "(pointer: coarse)"
-
-        ).matches;
-
-        const navegador =
-
-            /Android|iPhone|iPad|iPod|Mobile/i
-
-            .test(navigator.userAgent);
-
-        return navegador || (toque && ponteiro);
-    }
-
-    function vertical() {
-
-        return window.matchMedia(
-
-            "(orientation: portrait)"
-
-        ).matches;
-    }
-
-    function contaAberta() {
-
-        const conta = document.getElementById(
-            "contaSC"
+    const mobile =
+        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+        (
+            navigator.maxTouchPoints > 0 &&
+            matchMedia("(pointer: coarse)").matches
         );
 
-        return Boolean(conta && !conta.hidden);
+    if (!mobile) return;
+
+    raiz.classList.add("mobileSC");
+
+    let ponteiro = null;
+    let pausadoRotacao = false;
+    let estavaJogando = false;
+
+    // ========================================
+    // CONTROLES
+    // ========================================
+
+    const painel = document.createElement("div");
+
+    painel.id = "analogMobileSC";
+
+    painel.innerHTML = `
+        <div id="zonaAnalogSC">
+
+            <div id="baseAnalogSC">
+                <div id="centroAnalogSC"></div>
+            </div>
+
+        </div>
+
+        <button id="acaoASC"
+            aria-label="Pular">A</button>
+
+        <button id="acaoBSC"
+            aria-label="Usar poder">B</button>
+
+        <button id="motoMobileSC"
+            aria-label="Desmontar da moto">🏍️</button>
+    `;
+
+    container.appendChild(painel);
+
+    const zona = document.getElementById("zonaAnalogSC");
+    const base = document.getElementById("baseAnalogSC");
+    const centro = document.getElementById("centroAnalogSC");
+    const moto = document.getElementById("motoMobileSC");
+
+    // ========================================
+    // ANALOGICO
+    // ========================================
+
+    function atualizarAnalogico(e) {
+
+        const r = base.getBoundingClientRect();
+
+        const raio = r.width * 0.30;
+
+        let x = e.clientX - (r.left + r.width / 2);
+        let y = e.clientY - (r.top + r.height / 2);
+
+        const distancia = Math.hypot(x, y);
+
+        if (distancia > raio) {
+
+            x = x / distancia * raio;
+            y = y / distancia * raio;
+        }
+
+        centro.style.transform = `
+            translate(
+                calc(-50% + ${x}px),
+                calc(-50% + ${y}px)
+            )
+        `;
+
+        const horizontal = x / raio;
+        const vertical = y / raio;
+
+        // Pequena zona morta para evitar
+        // movimentos involuntarios.
+
+        keys.ArrowLeft = horizontal < -0.20;
+        keys.ArrowRight = horizontal > 0.20;
+
+        keys.ArrowDown =
+            vertical > 0.65 &&
+            Math.abs(vertical) > Math.abs(horizontal);
+
+        // Corrida na extremidade do analogico.
+
+        keys.Shift = Math.abs(horizontal) > 0.85;
     }
 
-    function menuAberto() {
+    function soltarAnalogico() {
 
-        return getComputedStyle(menu).display
+        ponteiro = null;
 
-            !== "none";
+        keys.ArrowLeft = false;
+        keys.ArrowRight = false;
+        keys.ArrowDown = false;
+        keys.Shift = false;
+
+        centro.style.transform = "translate(-50%, -50%)";
     }
 
-    function limparTeclas() {
+    zona.addEventListener("pointerdown", e => {
 
-        Object.keys(keys).forEach(tecla => {
+        if (!running || ponteiro !== null) return;
 
-            keys[tecla] = false;
+        e.preventDefault();
+
+        ponteiro = e.pointerId;
+
+        zona.setPointerCapture(e.pointerId);
+
+        atualizarAnalogico(e);
+    });
+
+    zona.addEventListener("pointermove", e => {
+
+        if (e.pointerId !== ponteiro) return;
+
+        e.preventDefault();
+
+        atualizarAnalogico(e);
+    });
+
+    [
+        "pointerup",
+        "pointercancel",
+        "lostpointercapture"
+
+    ].forEach(evento => {
+
+        zona.addEventListener(evento, e => {
+
+            if (e.pointerId === ponteiro) {
+
+                soltarAnalogico();
+            }
         });
+    });
+
+    // ========================================
+    // BOTOES DE ACAO
+    // ========================================
+
+    function configurarBotao(id, comandos) {
+
+        const botao = document.getElementById(id);
+
+        let dedo = null;
+
+        botao.addEventListener("pointerdown", e => {
+
+            if (!running || dedo !== null) return;
+
+            e.preventDefault();
+
+            dedo = e.pointerId;
+
+            botao.setPointerCapture(e.pointerId);
+
+            comandos.forEach(comando => {
+
+                keys[comando] = true;
+            });
+
+            botao.classList.add("pressionadoSC");
+        });
+
+        function soltar(e) {
+
+            if (e && e.pointerId !== dedo) return;
+
+            dedo = null;
+
+            comandos.forEach(comando => {
+
+                keys[comando] = false;
+            });
+
+            botao.classList.remove("pressionadoSC");
+        }
+
+        [
+            "pointerup",
+            "pointercancel",
+            "lostpointercapture"
+
+        ].forEach(evento => {
+
+            botao.addEventListener(evento, soltar);
+        });
+
+        return () => soltar();
+    }
+
+    const soltarA = configurarBotao(
+        "acaoASC",
+        ["Space"]
+    );
+
+    const soltarB = configurarBotao(
+        "acaoBSC",
+        ["KeyF", "KeyX"]
+    );
+
+    const soltarMoto = configurarBotao(
+        "motoMobileSC",
+        ["KeyE"]
+    );
+
+    function limparControles() {
+
+        soltarAnalogico();
+        soltarA();
+        soltarB();
+        soltarMoto();
     }
 
     // ========================================
-    // AVISO DE ROTACAO
+    // TELA CHEIA
+    // ========================================
+
+    const tela = document.createElement("button");
+
+    tela.id = "telaCheiaSC";
+    tela.textContent = "⛶ TELA CHEIA";
+
+    document.body.appendChild(tela);
+
+    async function telaCheia() {
+
+        try {
+
+            if (!document.fullscreenElement &&
+                raiz.requestFullscreen) {
+
+                await raiz.requestFullscreen();
+            }
+
+        } catch (erro) {
+
+            console.log("Tela cheia indisponivel.");
+        }
+
+        try {
+
+            if (screen.orientation?.lock) {
+
+                await screen.orientation.lock("landscape");
+            }
+
+        } catch (erro) {
+
+            console.log("Gire o celular manualmente.");
+        }
+
+        atualizarMobile();
+    }
+
+    tela.onclick = telaCheia;
+
+    // ========================================
+    // ROTACAO
     // ========================================
 
     const aviso = document.createElement("div");
@@ -91,485 +287,237 @@
     aviso.id = "girarCelularSC";
 
     aviso.innerHTML = `
-
         <div class="iconeGirarSC">📱</div>
 
         <h2>VIRA O CELULAR, CRIA!</h2>
 
         <p>
-
-            A aventura fica muito melhor
-
-            com o celular deitado.
-
+            Jogue com o celular deitado
+            para aproveitar toda a aventura.
         </p>
 
         <button id="girarAgoraSC">
-
             TELA CHEIA
-
         </button>
 
-        <button id="continuarVerticalSC">
-
-            CONTINUAR ASSIM
-
+        <button id="voltarMobileSC">
+            VOLTAR AO MENU
         </button>
-
     `;
 
     document.body.appendChild(aviso);
 
-    // ========================================
-    // TELA CHEIA
-    // ========================================
+    document.getElementById("girarAgoraSC").onclick =
+        telaCheia;
 
-    const botaoTela = document.createElement(
-        "button"
-    );
+    document.getElementById("voltarMobileSC").onclick =
+        () => {
 
-    botaoTela.id = "telaCheiaSC";
+            pausadoRotacao = false;
 
-    botaoTela.textContent = "⛶ TELA CHEIA";
+            limparControles();
 
-    document.body.appendChild(botaoTela);
+            abrirMenu083();
 
-    async function telaCheia() {
+            atualizarMobile();
+        };
 
-        try {
+    function vertical() {
 
-            if (!document.fullscreenElement) {
-
-                if (raiz.requestFullscreen) {
-
-                    await raiz.requestFullscreen();
-
-                } else if (raiz.webkitRequestFullscreen) {
-
-                    await raiz.webkitRequestFullscreen();
-                }
-            }
-
-        } catch (erro) {
-
-            console.log(
-
-                "Tela cheia indisponivel:",
-
-                erro.message
-            );
-        }
-
-        try {
-
-            if (screen.orientation?.lock) {
-
-                await screen.orientation.lock(
-
-                    "landscape"
-                );
-            }
-
-        } catch (erro) {
-
-            console.log(
-
-                "Rotacao manual necessaria."
-            );
-        }
-
-        atualizarMobile();
+        return matchMedia("(orientation: portrait)").matches;
     }
 
-    botaoTela.addEventListener(
+    function contaAberta() {
 
-        "click",
+        const conta = document.getElementById("contaSC");
 
-        telaCheia
-    );
+        return Boolean(conta && !conta.hidden);
+    }
 
-    document.getElementById(
+    function menuAberto() {
 
-        "girarAgoraSC"
-
-    ).addEventListener(
-
-        "click",
-
-        telaCheia
-    );
+        return getComputedStyle(menu).display !== "none";
+    }
 
     // ========================================
-    // CONTINUAR NA VERTICAL
+    // DIMENSIONAMENTO DA TELA
     // ========================================
 
-    document.getElementById(
+    function dimensionar() {
 
-        "continuarVerticalSC"
+        const viewport = window.visualViewport;
 
-    ).addEventListener("click", () => {
-
-        ignorarRotacao = true;
-
-        if (
-
-            pausadoPorRotacao &&
-
-            !contaAberta() &&
-
-            !menuAberto()
-
-        ) {
-
-            running = true;
-        }
-
-        pausadoPorRotacao = false;
-
-        atualizarMobile();
-    });
-
-    // ========================================
-    // BOTAO PAUSA
-    // ========================================
-
-    const pausa = document.createElement(
-        "button"
-    );
-
-    pausa.id = "pausaMobileSC";
-
-    pausa.textContent = "Ⅱ";
-
-    pausa.setAttribute(
-
-        "aria-label",
-
-        "Pausar aventura"
-    );
-
-    container.appendChild(pausa);
-
-    pausa.addEventListener("click", () => {
-
-        if (!running || contaAberta()) return;
-
-        limparTeclas();
-
-        // Usa o comando de pausa existente.
-        window.dispatchEvent(
-
-            new KeyboardEvent("keydown", {
-
-                code: "Escape",
-
-                key: "Escape",
-
-                bubbles: true,
-
-                cancelable: true
-            })
+        const largura = Math.min(
+            window.innerWidth,
+            viewport?.width || window.innerWidth
         );
 
-        window.dispatchEvent(
-
-            new KeyboardEvent("keyup", {
-
-                code: "Escape",
-
-                key: "Escape",
-
-                bubbles: true
-            })
+        const altura = Math.min(
+            window.innerHeight,
+            viewport?.height || window.innerHeight
         );
 
-        atualizarMobile();
-    });
-
-    // ========================================
-    // MELHORAR NOMES DOS CONTROLES
-    // ========================================
-
-    const nomes = {
-
-        ArrowLeft: "Andar para esquerda",
-
-        ArrowRight: "Andar para direita",
-
-        ArrowDown: "Agachar ou entrar na manilha",
-
-        Shift: "Correr ou usar poder",
-
-        Space: "Pular"
-    };
-
-    controles.querySelectorAll(
-
-        "[data-key]"
-
-    ).forEach(botao => {
-
-        const tecla = botao.dataset.key;
-
-        botao.setAttribute(
-
-            "aria-label",
-
-            nomes[tecla] || tecla
+        raiz.style.setProperty(
+            "--mobile-largura",
+            largura + "px"
         );
 
-        botao.addEventListener(
-
-            "contextmenu",
-
-            evento => evento.preventDefault()
+        raiz.style.setProperty(
+            "--mobile-altura",
+            altura + "px"
         );
-    });
+    }
 
     // ========================================
-    // ATUALIZAR ESTADO MOBILE
+    // ATUALIZAR INTERFACE
     // ========================================
 
     function atualizarMobile() {
 
-        mobile = detectarMobile();
-
-        raiz.classList.toggle(
-
-            "mobileSC",
-
-            mobile
-        );
-
-        if (!mobile) {
-
-            raiz.classList.remove(
-
-                "jogandoMobileSC",
-
-                "girarMobileSC",
-
-                "contaMobileSC"
-            );
-
-            return;
-        }
-
         const conta = contaAberta();
-
         const noMenu = menuAberto();
 
-        raiz.classList.toggle(
-
-            "contaMobileSC",
-
-            conta
-        );
+        raiz.classList.toggle("contaMobileSC", conta);
 
         if (conta || noMenu) {
 
-            pausadoPorRotacao = false;
+            pausadoRotacao = false;
 
-            ignorarRotacao = false;
+        } else if (running && vertical()) {
 
-            raiz.classList.remove(
+            running = false;
 
-                "jogandoMobileSC",
+            pausadoRotacao = true;
 
-                "girarMobileSC"
-            );
+            limparControles();
 
-            return;
-        }
+        } else if (pausadoRotacao && !vertical()) {
 
-        const emAventura =
+            if (!document.hidden) {
 
-            running || pausadoPorRotacao;
+                pausadoRotacao = false;
 
-        const precisaGirar =
-
-            emAventura &&
-
-            vertical() &&
-
-            !ignorarRotacao;
-
-        if (precisaGirar) {
-
-            if (running) {
-
-                running = false;
-
-                pausadoPorRotacao = true;
-
-                limparTeclas();
+                running = true;
             }
-
-        } else if (pausadoPorRotacao) {
-
-            pausadoPorRotacao = false;
-
-            running = true;
         }
 
+        const jogando =
+            running &&
+            !conta &&
+            !noMenu &&
+            !vertical();
+
+        if (estavaJogando && !jogando) {
+
+            limparControles();
+        }
+
+        estavaJogando = jogando;
+
         raiz.classList.toggle(
-
-            "girarMobileSC",
-
-            precisaGirar
-        );
-
-        raiz.classList.toggle(
-
             "jogandoMobileSC",
-
-            running && !precisaGirar
+            jogando
         );
+
+        raiz.classList.toggle(
+            "girarMobileSC",
+            pausadoRotacao && !conta && !noMenu
+        );
+
+        moto.hidden =
+            !jogando ||
+            typeof montado05 === "undefined" ||
+            !montado05;
     }
 
     // ========================================
-    // EVENTOS DO CELULAR
+    // EVENTOS
     // ========================================
 
-    window.addEventListener("resize", () => {
+    function redimensionar() {
 
-        limparTeclas();
+        limparControles();
+
+        dimensionar();
+
+        atualizarMobile();
+    }
+
+    window.addEventListener("resize", redimensionar);
+
+    window.visualViewport?.addEventListener(
+        "resize",
+        redimensionar
+    );
+
+    window.addEventListener("orientationchange", () => {
+
+        redimensionar();
+
+        setTimeout(redimensionar, 300);
+    });
+
+    window.addEventListener("blur", limparControles);
+
+    document.addEventListener("visibilitychange", () => {
+
+        if (document.hidden) {
+
+            limparControles();
+
+            if (
+                window.progressoOnlineSC?.pronto &&
+                !modoTeste083
+            ) {
+
+                salvarAventura083();
+
+                window.progressoOnlineSC.salvar();
+            }
+
+        } else {
+
+            redimensionar();
+        }
+    });
+
+    window.addEventListener("supercria:login", atualizarMobile);
+
+    window.addEventListener("supercria:logout", () => {
+
+        pausadoRotacao = false;
+
+        limparControles();
 
         atualizarMobile();
     });
 
-    window.addEventListener(
-
-        "orientationchange",
-
-        () => {
-
-            limparTeclas();
-
-            setTimeout(atualizarMobile, 250);
-        }
-    );
-
     document.addEventListener(
-
         "fullscreenchange",
-
-        atualizarMobile
+        redimensionar
     );
 
-    window.addEventListener(
+    painel.addEventListener("contextmenu", e => {
 
-        "supercria:login",
+        e.preventDefault();
+    });
 
-        atualizarMobile
-    );
+    setInterval(atualizarMobile, 80);
 
-    window.addEventListener(
-
-        "supercria:logout",
-
-        () => {
-
-            limparTeclas();
-
-            pausadoPorRotacao = false;
-
-            ignorarRotacao = false;
-
-            atualizarMobile();
-        }
-    );
-
-    // ========================================
-    // PROTEGER CONTROLES AO MINIMIZAR
-    // ========================================
-
-    document.addEventListener(
-
-        "visibilitychange",
-
-        () => {
-
-            if (document.hidden) {
-
-                limparTeclas();
-
-                if (
-
-                    running &&
-
-                    window.progressoOnlineSC?.pronto &&
-
-                    !modoTeste083
-
-                ) {
-
-                    try {
-
-                        salvarAventura083(true);
-
-                        window.progressoOnlineSC.salvar();
-
-                    } catch (erro) {
-
-                        console.warn(erro);
-                    }
-                }
-            }
-        }
-    );
-
-    // ========================================
-    // BLOQUEAR MENU DE CONTEXTO NO JOGO
-    // ========================================
-
-    canvas.addEventListener(
-
-        "contextmenu",
-
-        evento => {
-
-            if (mobile) {
-
-                evento.preventDefault();
-            }
-        }
-    );
-
-    // ========================================
-    // MONITORAR INTERFACE
-    // ========================================
-
-    setInterval(
-
-        atualizarMobile,
-
-        150
-    );
-
-    // ========================================
-    // API MOBILE
-    // ========================================
+    dimensionar();
+    atualizarMobile();
 
     window.mobileSC = {
 
-        get ativo() {
-
-            return mobile;
-        },
-
+        ativo: true,
         telaCheia,
-
         atualizar: atualizarMobile,
-
         vertical
     };
 
-    atualizarMobile();
-
     console.log(
-
-        "SUPER CRIA 0.22.0 - MOBILE EDITION OK!"
+        "SUPER CRIA 0.22.1 - ANALOG MOBILE OK!"
     );
 
 })();
+

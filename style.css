@@ -1,0 +1,1736 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #101b26;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: monospace;
+    color: white;
+    overflow: hidden;
+    touch-action: none;
+}
+
+#game-container {
+    width: min(960px, 100vw);
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #293b4c;
+    box-shadow: 0 0 60px #0008;
+}
+
+canvas {
+    width: 100%;
+    display: block;
+    image-rendering: pixelated;
+}
+
+#hud {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 18px;
+    font-size: clamp(11px, 2vw, 19px);
+    font-weight: bold;
+    text-shadow: 2px 2px #000;
+}
+
+#menu {
+    position: absolute;
+    inset: 0;
+    background: #10212bd9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+}
+
+#menu h1 {
+    font-size: clamp(55px, 10vw, 110px);
+    line-height: 0.85;
+    color: #ffdb37;
+    font-style: italic;
+    text-shadow: 5px 5px #238b45, 9px 9px #000;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #85e4ff;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+button {
+    background: #ffdb37;
+    color: #162b24;
+    border: 0;
+    padding: 14px 25px;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 5px #a97914;
+    border-radius: 5px;
+    user-select: none;
+    touch-action: none;
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+small {
+    line-height: 1.8;
+    color: #ddd;
+}
+
+#message {
+    position: absolute;
+    top: 15%;
+    width: 100%;
+    text-align: center;
+    font-size: clamp(14px, 3vw, 26px);
+    font-weight: bold;
+    color: #ffe448;
+    text-shadow: 3px 3px #000;
+    pointer-events: none;
+}
+
+#controls {
+    display: none;
+    justify-content: space-around;
+    padding: 12px 5px;
+    background: #182735;
+}
+
+#controls button {
+    font-size: 13px;
+    padding: 12px;
+}
+
+@media (pointer: coarse) {
+    #controls {
+        display: flex;
+    }
+}
+
+/* SUPER CRIA 0.2 - INTERFACE */
+
+body {
+    background: radial-gradient(
+        ellipse at center,
+        #29434c,
+        #101820 75%
+    );
+}
+
+#game-container {
+    width: min(1280px, 96vw);
+    border: 5px solid #34454d;
+    border-radius: 8px;
+    box-shadow:
+        0 0 0 3px #101820,
+        0 20px 70px #0009;
+}
+
+#hud {
+    padding: 18px 22px;
+    gap: 8px;
+}
+
+#hud span {
+    background: #172a35d9;
+    border: 2px solid #ffffff25;
+    border-radius: 5px;
+    padding: 9px 12px;
+    font-size: clamp(10px, 1.5vw, 17px);
+    box-shadow: 0 4px #0003;
+}
+
+#hud span:first-child {
+    color: #ffe15a;
+    font-style: italic;
+}
+
+#coins {
+    color: #ffdf69;
+}
+
+#world {
+    color: #b5e5ef;
+}
+
+#menu {
+    background: linear-gradient(
+        #142c3977,
+        #101e2aee
+    );
+}
+
+#menu h1 {
+    letter-spacing: -3px;
+}
+
+#menu button {
+    border: 3px solid #fff0a3;
+    padding: 15px 40px;
+}
+
+#message {
+    top: 19%;
+    letter-spacing: 1px;
+}
+
+/* ==================================
+   SUPER CRIA 0.3
+   SELEÇÃO DE PERSONAGENS
+   ================================== */
+
+#menu.selection-menu {
+    background: linear-gradient(
+        135deg,
+        #10242ee8,
+        #15232bf5
+    );
+    gap: 10px;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+#menu .selection-title {
+    font-size: clamp(28px, 5vw, 65px);
+    margin: 5px 0;
+    letter-spacing: -2px;
+    text-shadow: 4px 4px #28764a, 7px 7px #000;
+}
+
+.selection-menu h2 {
+    font-size: clamp(14px, 2vw, 24px);
+    color: #fff1bf;
+    letter-spacing: 2px;
+}
+
+.cria-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: min(850px, 95%);
+}
+
+.cria-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #263c49;
+    border: 3px solid #45606b;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 5px #101b22;
+    transition: .15s;
+    min-width: 0;
+}
+
+.cria-card:hover {
+    background: #36515d;
+    transform: translateY(-3px);
+}
+
+.cria-card.selected {
+    border-color: #ffda45;
+    background: #3c4c45;
+    box-shadow: 0 0 18px #ffda4535;
+}
+
+.cria-card strong {
+    font-size: clamp(11px, 1.8vw, 21px);
+    margin: 4px 0;
+    color: #ffdf65;
+}
+
+.cria-card small {
+    font-size: clamp(8px, 1vw, 12px);
+    line-height: 1.4;
+    min-height: 28px;
+}
+
+.cria-preview {
+    width: min(120px, 100%);
+    image-rendering: pixelated;
+}
+
+.stat-label {
+    font-size: 9px;
+    margin-top: 8px;
+    color: #c5d4d8;
+    align-self: flex-start;
+}
+
+.stat-track {
+    width: 100%;
+    height: 7px;
+    background: #13232c;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 3px;
+}
+
+.stat-track div {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #c79432,
+        #ffe16a
+    );
+}
+
+#selected-cria-info {
+    color: #ffe49a;
+    font-size: clamp(12px, 1.8vw, 20px);
+    min-height: 20px;
+}
+
+.play-button {
+    min-width: 200px;
+    background: #ffdb37;
+    font-size: 22px;
+}
+
+#sound-toggle {
+    background: transparent;
+    color: #b9d0d7;
+    border: 1px solid #607781;
+    font-size: 10px;
+    padding: 6px 12px;
+    box-shadow: none;
+}
+
+@media (max-width: 650px) {
+
+    .cria-grid {
+        gap: 5px;
+    }
+
+    .cria-card {
+        padding: 4px;
+        border-width: 2px;
+    }
+
+    .cria-preview {
+        max-width: 55px;
+    }
+
+    .cria-card small {
+        display: none;
+    }
+
+    .selection-menu .subtitle {
+        font-size: 9px;
+    }
+
+    #menu.selection-menu {
+        gap: 4px;
+        padding: 5px;
+    }
+
+    .play-button {
+        padding: 6px 20px;
+        font-size: 13px;
+    }
+
+    .stat-label {
+        font-size: 7px;
+        margin-top: 3px;
+    }
+
+    .stat-track {
+        height: 4px;
+    }
+
+    .selection-menu > small {
+        display: none;
+    }
+}
+
+/* ==================================
+   SUPER CRIA 0.4
+   COMÉRCIOS E INTERAÇÕES
+   ================================== */
+
+#painel04 {
+    display: none;
+    position: absolute;
+    z-index: 30;
+    inset: 12% 18%;
+    background: #172e36f5;
+    border: 4px solid #dfbd65;
+    border-radius: 12px;
+    box-shadow: 0 0 0 5px #17242c,
+                0 20px 80px #0009;
+    padding: 25px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 15px;
+    overflow-y: auto;
+}
+
+#painel04 h2 {
+    color: #ffdb62;
+    font-size: clamp(16px, 3vw, 30px);
+    text-shadow: 3px 3px #10191d;
+}
+
+#painel04 p {
+    font-size: clamp(12px, 1.8vw, 20px);
+    line-height: 1.5;
+    color: #f3e9d2;
+}
+
+#painel04 button {
+    width: min(360px, 95%);
+    padding: 12px;
+    font-size: clamp(10px, 1.5vw, 16px);
+    border: 2px solid #fff0a0;
+}
+
+#painel04 button:last-child {
+    background: #3d5961;
+    color: #fff;
+    border-color: #708b91;
+    box-shadow: 0 4px #14242a;
+}
+
+#bola04 {
+    font-size: 65px;
+    margin: 10px;
+}
+
+#tempo04 {
+    color: #ffdf65 !important;
+}
+
+@media (max-width: 650px) {
+
+    #painel04 {
+        inset: 5%;
+        padding: 10px;
+        gap: 6px;
+    }
+
+    #painel04 button {
+        padding: 6px;
+    }
+
+    #bola04 {
+        font-size: 30px;
+        margin: 0;
+    }
+
+    #controls button {
+        padding: 8px;
+        font-size: 10px;
+    }
+}
+
+/* =====================================
+   SUPER CRIA 0.8 - SELETOR DE TESTES
+   ===================================== */
+
+#seletor08 {
+    width: min(1280px, 96vw);
+    margin: 15px auto;
+    padding: 15px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+
+    background: #18252e;
+    border: 2px solid #344954;
+    border-radius: 10px;
+}
+
+.dev-titulo08 {
+    width: 100%;
+    text-align: center;
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: bold;
+    color: #a8bac3;
+    margin-bottom: 5px;
+}
+
+#seletor08 button {
+    background: #2a3e49;
+    border: 2px solid #48616e;
+    color: #f0e4c6;
+
+    padding: 12px 18px;
+
+    border-radius: 5px;
+
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.15s;
+}
+
+#seletor08 button:hover {
+    background: #405b68;
+    border-color: #e6bc56;
+    color: #ffe39b;
+    transform: translateY(-2px);
+}
+
+#seletor08 button:active {
+    transform: translateY(1px);
+}
+
+@media (max-width: 600px) {
+
+    #seletor08 button {
+        width: calc(50% - 5px);
+        padding: 10px 5px;
+        font-size: 11px;
+    }
+}
+
+/* ==========================================
+   SUPER CRIA 0.8.2 - CORREÇÃO DO LAYOUT
+   ========================================== */
+
+html {
+    min-height: 100%;
+}
+
+body {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    width: 100%;
+    min-height: 100vh;
+    height: auto !important;
+
+    margin: 0;
+    padding: 20px 0;
+
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+#game-container {
+    width: min(1280px, 96vw) !important;
+    max-width: 1280px !important;
+
+    flex-shrink: 0;
+
+    margin: 0 auto !important;
+}
+
+#game {
+    display: block;
+
+    width: 100% !important;
+    height: auto !important;
+
+    image-rendering: pixelated;
+}
+
+#seletor08 {
+    width: min(1280px, 96vw) !important;
+
+    flex-shrink: 0;
+
+    margin: 15px auto !important;
+}
+
+/* ==========================================
+   MENU DE PERSONALIZAÇÃO
+   ========================================== */
+
+#menu:has(.personalizacao082) {
+
+    overflow-y: auto;
+
+    background: rgba(14, 27, 35, .97);
+
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 12px;
+
+    box-sizing: border-box;
+}
+
+.personalizacao082 {
+
+    width: 100%;
+    max-width: 850px;
+
+    margin: auto;
+
+    padding: 8px 15px;
+
+    box-sizing: border-box;
+
+    color: #f2e6ca;
+
+    font-family: monospace;
+    text-align: center;
+}
+
+.personalizacao082 h1 {
+
+    font-size: clamp(22px, 4vw, 40px);
+
+    margin: 0;
+
+    color: #f2cb66;
+
+    letter-spacing: 3px;
+
+    text-shadow: 3px 3px #795c30;
+}
+
+.subtitulo082 {
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    color: #a8bec8;
+
+    margin: 4px 0 12px;
+}
+
+.editor082 {
+
+    display: grid;
+
+    grid-template-columns: 220px 1fr;
+
+    gap: 15px;
+
+    align-items: center;
+}
+
+/* ==========================================
+   PRÉVIA DO CRIA
+   ========================================== */
+
+.colunaPreview082 {
+
+    background: #293e48;
+
+    border: 2px solid #48616c;
+
+    border-radius: 10px;
+
+    padding: 10px;
+}
+
+#preview082 {
+
+    width: 100%;
+    max-width: 200px;
+
+    height: auto;
+
+    image-rendering: pixelated;
+
+    border-radius: 6px;
+}
+
+#nomePreview082 {
+
+    color: #f1cd70;
+
+    font-size: 18px;
+
+    margin: 6px 0;
+
+    overflow-wrap: anywhere;
+}
+
+#detalhePreview082 {
+
+    color: #b4c5cc;
+
+    font-size: 11px;
+
+    margin: 0;
+}
+
+/* ==========================================
+   OPÇÕES DO JOGADOR
+   ========================================== */
+
+.opcoes082 {
+
+    text-align: left;
+
+    min-width: 0;
+}
+
+.opcoes082 label {
+
+    display: block;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    color: #d9c18c;
+
+    margin: 8px 0 5px;
+}
+
+#nome082 {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 9px 12px;
+
+    border: 2px solid #48616e;
+
+    border-radius: 5px;
+
+    background: #233640;
+
+    color: #f4e7c8;
+
+    font-family: monospace;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+#nome082:focus {
+
+    border-color: #e5bd5c;
+}
+
+.gradeModelos082 {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 5px;
+}
+
+.gradeRoupas082 {
+
+    display: grid;
+
+    grid-template-columns: repeat(7, 1fr);
+
+    gap: 5px;
+}
+
+.gradeCabelos082 {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 5px;
+}
+
+.opcao082 {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 3px;
+
+    min-width: 0;
+
+    padding: 5px 2px !important;
+
+    background: #293e48 !important;
+
+    border: 2px solid #48616e !important;
+
+    border-radius: 5px !important;
+
+    color: #e6dfcb !important;
+
+    font-family: monospace !important;
+
+    font-size: 10px !important;
+
+    cursor: pointer;
+
+    box-shadow: none !important;
+
+    transform: none !important;
+}
+
+.opcao082 canvas {
+
+    width: 44px;
+
+    height: auto;
+
+    image-rendering: pixelated;
+}
+
+.opcao082 span {
+
+    font-size: 9px;
+}
+
+.opcao082:hover {
+
+    background: #405864 !important;
+}
+
+.opcao082.ativa082 {
+
+    border-color: #edc765 !important;
+
+    background: #455045 !important;
+
+    color: #ffe3a0 !important;
+}
+
+.opcao082:disabled {
+
+    opacity: .4;
+
+    cursor: not-allowed;
+}
+
+#avisoCabelo082 {
+
+    font-size: 10px;
+
+    color: #9eafb8;
+
+    margin: 5px 0;
+}
+
+/* ==========================================
+   BOTÃO INICIAR
+   ========================================== */
+
+.partiu082 {
+
+    width: min(400px, 100%);
+
+    padding: 12px 20px !important;
+
+    margin-top: 12px;
+
+    background: #e6bc56 !important;
+
+    color: #26343b !important;
+
+    border: 2px solid #f6d888 !important;
+
+    border-radius: 6px !important;
+
+    font-family: monospace !important;
+
+    font-size: 17px !important;
+
+    font-weight: bold !important;
+
+    cursor: pointer;
+}
+
+.partiu082:hover {
+
+    background: #f2d37e !important;
+}
+
+#statusPerfil082 {
+
+    color: #8fa5b0;
+
+    font-size: 10px;
+
+    margin: 7px 0 0;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
+
+@media (max-width: 750px) {
+
+    .editor082 {
+
+        grid-template-columns: 120px 1fr;
+
+        gap: 8px;
+    }
+
+    .gradeRoupas082 {
+
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .colunaPreview082 {
+
+        padding: 5px;
+    }
+
+    .personalizacao082 {
+
+        padding: 5px;
+    }
+
+    .opcao082 canvas {
+
+        width: 32px;
+    }
+
+    #nomePreview082 {
+
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .editor082 {
+
+        grid-template-columns: 1fr;
+    }
+
+    .colunaPreview082 {
+
+        width: 120px;
+
+        margin: auto;
+    }
+}
+
+/* ==========================================
+   SUPER CRIA 0.8.3 - MINHA AVENTURA
+   ========================================== */
+
+#menu:has(.menuPrincipal083),
+#menu:has(.painel083) {
+
+    background: linear-gradient(
+        145deg,
+        #192e38,
+        #101c24
+    );
+
+    overflow-y: auto;
+
+    padding: 12px;
+
+    box-sizing: border-box;
+
+    align-items: center;
+
+    justify-content: flex-start;
+}
+
+.menuPrincipal083,
+.painel083 {
+
+    width: min(520px, 95%);
+
+    margin: auto;
+
+    padding: 10px;
+
+    box-sizing: border-box;
+
+    font-family: monospace;
+
+    text-align: center;
+
+    color: #e9dec5;
+}
+
+/* LOGO */
+
+.logo083 {
+
+    padding: 8px 0 12px;
+}
+
+.titulo083 {
+
+    font-size: clamp(28px, 5vw, 52px);
+
+    font-weight: 900;
+
+    letter-spacing: 4px;
+
+    color: #f0ca68;
+
+    text-shadow:
+        3px 3px #805e30,
+        5px 5px #111c22;
+}
+
+.sub083 {
+
+    font-size: 13px;
+
+    letter-spacing: 4px;
+
+    color: #d7e1df;
+
+    margin-top: 5px;
+}
+
+.slogan083 {
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: #91a9b3;
+
+    margin-top: 6px;
+}
+
+/* PERFIL DO JOGADOR */
+
+.perfilMenu083 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 8px 12px;
+
+    margin-bottom: 10px;
+
+    border: 2px solid #47616d;
+
+    border-radius: 8px;
+
+    background: #263d47;
+
+    text-align: left;
+}
+
+#avatar083 {
+
+    width: 60px;
+
+    height: auto;
+
+    border-radius: 5px;
+
+    image-rendering: pixelated;
+}
+
+.infoPerfil083 {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.infoPerfil083 strong {
+
+    font-size: 18px;
+
+    color: #f0ca68;
+
+    overflow-wrap: anywhere;
+}
+
+.infoPerfil083 span {
+
+    font-size: 12px;
+
+    color: #d4e0df;
+}
+
+.infoPerfil083 small {
+
+    font-size: 11px;
+
+    color: #c9b47e;
+}
+
+/* BOTÕES */
+
+.botoesMenu083 {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    width: 100%;
+}
+
+.botoesMenu083 button,
+.voltar083 {
+
+    width: 100%;
+
+    padding: 10px 12px !important;
+
+    border: 2px solid #47616d !important;
+
+    border-radius: 5px !important;
+
+    background: #293f4a !important;
+
+    color: #e9dec5 !important;
+
+    font-family: monospace !important;
+
+    font-size: 12px !important;
+
+    font-weight: bold !important;
+
+    cursor: pointer;
+
+    box-shadow: none !important;
+
+    transform: none !important;
+}
+
+.botoesMenu083 button:hover,
+.voltar083:hover {
+
+    border-color: #e6bc56 !important;
+
+    background: #405966 !important;
+}
+
+.botoesMenu083 .destaque083 {
+
+    background: #e3bb56 !important;
+
+    color: #25353b !important;
+
+    border-color: #f5d88b !important;
+}
+
+.botoesMenu083 button:disabled {
+
+    opacity: .35;
+
+    cursor: not-allowed;
+}
+
+.voltar083 {
+
+    max-width: 250px;
+
+    margin: 10px auto 0;
+}
+
+/* RODAPÉ */
+
+.rodape083 {
+
+    margin-top: 10px;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    color: #8ca3ae;
+}
+
+/* PAUSA E RESULTADOS */
+
+.painel083 h1 {
+
+    color: #f0ca68;
+
+    font-size: clamp(22px, 4vw, 35px);
+
+    text-shadow: 2px 2px #805e30;
+
+    margin: 0 0 15px;
+}
+
+.painel083 p {
+
+    color: #b6c8ce;
+
+    font-size: 12px;
+
+    margin: 10px 0 18px;
+}
+
+.painel083 small {
+
+    display: block;
+
+    color: #90a7b2;
+
+    margin-top: 12px;
+}
+
+.resultado083 {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    background: #293f49;
+
+    border: 2px solid #49626c;
+
+    border-radius: 8px;
+
+    padding: 20px;
+
+    margin-bottom: 15px;
+}
+
+.resultado083 strong {
+
+    font-size: 35px;
+
+    color: #f0ca68;
+}
+
+.resultado083 span {
+
+    font-size: 11px;
+}
+
+/* BOTÃO DE PAUSA */
+
+#botaoPausa083 {
+
+    position: absolute;
+
+    z-index: 15;
+
+    right: 12px;
+
+    bottom: 12px;
+
+    width: 42px;
+
+    height: 38px;
+
+    padding: 0 !important;
+
+    border: 2px solid #82949a !important;
+
+    border-radius: 6px !important;
+
+    background: #263c47dd !important;
+
+    color: #f0e5cb !important;
+
+    font-size: 21px !important;
+
+    cursor: pointer;
+}
+
+/* AVISO DE SALVAMENTO */
+
+#avisoSave083 {
+
+    position: absolute;
+
+    z-index: 50;
+
+    left: 50%;
+
+    bottom: 20px;
+
+    transform: translate(-50%, 10px);
+
+    padding: 9px 16px;
+
+    border: 2px solid #8bb29d;
+
+    border-radius: 5px;
+
+    background: #284c40ed;
+
+    color: #e1f2d9;
+
+    font-family: monospace;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: .2s;
+}
+
+#avisoSave083.visivel083 {
+
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+}
+
+/* MAPA PROVISÓRIO */
+
+.mapa083 {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 8px;
+}
+
+.faseMapa083 {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 12px 5px;
+
+    border: 2px solid #678b76;
+
+    border-radius: 7px;
+
+    background: #304a46;
+}
+
+.iconeMapa083 {
+
+    font-size: 27px;
+}
+
+.faseMapa083 strong {
+
+    color: #f0ca68;
+
+    font-size: 15px;
+}
+
+.faseMapa083 span {
+
+    font-size: 10px;
+}
+
+.faseMapa083 small {
+
+    font-size: 8px;
+
+    margin: 0;
+}
+
+.bloqueada083 {
+
+    background: #26353c;
+
+    border-color: #40535d;
+
+    opacity: .6;
+}
+
+.textoPequeno083 {
+
+    font-size: 10px !important;
+
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+
+    .menuPrincipal083,
+    .painel083 {
+
+        padding: 5px;
+    }
+
+    .titulo083 {
+
+        font-size: 27px;
+    }
+
+    .botoesMenu083 button {
+
+        padding: 7px !important;
+
+        font-size: 10px !important;
+    }
+
+    .perfilMenu083 {
+
+        padding: 5px;
+    }
+
+    #avatar083 {
+
+        width: 40px;
+    }
+
+    .logo083 {
+
+        padding: 4px 0 8px;
+    }
+}
+
+/* ==========================================
+   SUPER CRIA 0.8.5 - OS SONS DO RIO
+   ========================================== */
+
+.controleAudio085 {
+
+    padding: 12px;
+
+    margin-bottom: 12px;
+
+    border: 2px solid #48616d;
+
+    border-radius: 8px;
+
+    background: #263d47;
+
+    text-align: left;
+
+    font-family: monospace;
+}
+
+.controleAudio085 h3 {
+
+    color: #f0ca68;
+
+    font-size: 15px;
+
+    text-align: center;
+
+    letter-spacing: 2px;
+
+    margin: 0 0 15px;
+}
+
+.linhaAudio085 {
+
+    margin-bottom: 12px;
+}
+
+.tituloAudio085 {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    font-size: 12px;
+
+    color: #dce4df;
+
+    margin-bottom: 6px;
+}
+
+.tituloAudio085 strong {
+
+    color: #edca71;
+}
+
+.linhaAudio085 input[type="range"] {
+
+    width: 100%;
+
+    height: 8px;
+
+    margin: 4px 0;
+
+    accent-color: #e6bd59;
+
+    cursor: pointer;
+}
+
+.testeAudio085 {
+
+    width: 100%;
+
+    padding: 8px !important;
+
+    border: 1px solid #67828d !important;
+
+    border-radius: 5px !important;
+
+    background: #354e5a !important;
+
+    color: #f0dfb5 !important;
+
+    font-family: monospace !important;
+
+    font-size: 11px !important;
+
+    cursor: pointer;
+
+    box-shadow: none !important;
+}
+
+.testeAudio085:hover {
+
+    background: #486571 !important;
+}
+
+/* ==========================================
+   SUPER CRIA 0.8.6 - COLECAO DO CRIA
+   ========================================== */
+
+.bloqueado086 {
+
+    background: #20343e !important;
+
+    border: 1px dashed #526773 !important;
+
+    color: #80939c !important;
+
+    cursor: not-allowed !important;
+
+    box-shadow: none !important;
+
+    opacity: .8;
+}
+
+.silhueta086 {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 35px;
+
+    color: #637984;
+
+    font-size: 26px;
+
+    font-weight: bold;
+
+    font-family: monospace;
+}
+
+.bloqueado086 span {
+
+    font-size: 11px;
+}
+
+/* Guarda-roupa com rolagem */
+
+.gradeRoupas082 {
+
+    max-height: 175px;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #bca05c #263d47;
+}
+
+.gradeRoupas082 canvas {
+
+    image-rendering: pixelated;
+}
+
+/* Contador da colecao */
+
+.colecao086 {
+
+    width: 100%;
+
+    max-width: 450px;
+
+    margin: 8px auto;
+
+    padding: 10px;
+
+    border: 1px solid #48616d;
+
+    border-radius: 6px;
+
+    background: #263d47;
+
+    box-sizing: border-box;
+}
+
+.tituloColecao086 {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #e6c36c;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    margin-bottom: 7px;
+}
+
+.barraColecao086 {
+
+    height: 7px;
+
+    border-radius: 8px;
+
+    background: #172b35;
+
+    overflow: hidden;
+}
+
+.barraColecao086 div {
+
+    height: 100%;
+
+    background: #e6bf5c;
+
+    border-radius: 8px;
+
+    transition: width .3s ease;
+}
+
+.colecao086 small {
+
+    display: block;
+
+    margin-top: 6px;
+
+    color: #a8bdc4;
+
+    font-size: 10px;
+}
+
+/* Notificacao de recompensa */
+
+#recompensa086 {
+
+    position: absolute;
+
+    z-index: 100;
+
+    top: 75px;
+
+    right: 18px;
+
+    width: 245px;
+
+    max-width: 65%;
+
+    padding: 14px;
+
+    border: 2px solid #e6bf5c;
+
+    border-radius: 8px;
+
+    background: #192e38;
+
+    color: #eee9db;
+
+    box-shadow: 0 6px 20px #0006;
+
+    font-family: monospace;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transform: translateY(-15px);
+
+    transition:
+
+        opacity .3s ease,
+
+        transform .3s ease;
+}
+
+#recompensa086.visivel086 {
+
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+#recompensa086 small {
+
+    display: block;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    color: #a9bfc6;
+}
+
+#recompensa086 strong {
+
+    display: block;
+
+    margin: 7px 0;
+
+    color: #efcb69;
+
+    font-size: 18px;
+}
+
+#recompensa086 span {
+
+    display: block;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}

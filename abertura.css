@@ -1,0 +1,281 @@
+
+/* =========================================
+   SUPER CRIA - ABERTURA OFICIAL
+   ========================================= */
+
+#game-container {
+    position: relative;
+}
+
+#aberturaSC {
+    position: absolute;
+    inset: 0;
+    z-index: 9999;
+    overflow: hidden;
+    background: #101c29;
+    font-family: Arial, sans-serif;
+    isolation: isolate;
+    transition: opacity 0.65s ease;
+    touch-action: manipulation;
+    container-type: inline-size;
+}
+
+#canvasAberturaSC {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+}
+
+#vinhetaAberturaSC {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 35%,
+        rgba(0, 0, 0, 0.45) 100%
+    );
+}
+
+/* APRESENTACAO INICIAL */
+
+#apresentacaoSC {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #101c29;
+    color: #fff0cd;
+    font-weight: 900;
+    font-size: clamp(12px, 2.3cqw, 26px);
+    letter-spacing: 5px;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 1s ease;
+    pointer-events: none;
+}
+
+#apresentacaoSC.ocultarSC {
+    opacity: 0;
+}
+
+/* LOGOTIPO */
+
+#tituloAberturaSC {
+    position: absolute;
+    left: 50%;
+    top: 43%;
+    width: 90%;
+    text-align: center;
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0;
+    pointer-events: none;
+    font-family: Impact, "Arial Black", sans-serif;
+}
+
+#tituloAberturaSC.revelarSC {
+    animation: revelarLogoSC 0.85s
+        cubic-bezier(.15,.8,.25,1.2) forwards;
+}
+
+.logoSuperSC {
+    color: #ffdf55;
+    font-size: 10cqw;
+    font-weight: 1000;
+    line-height: 0.85;
+    letter-spacing: 0.6cqw;
+    transform: rotate(-5deg);
+    -webkit-text-stroke: 0.25cqw #fff1b2;
+
+    text-shadow:
+        0 0.5cqw 0 #d39324,
+        0 0.9cqw 0 #af6d19,
+        0 1.4cqw 0 #173d59,
+        0 1.9cqw 0 #102c40;
+}
+
+.logoCriaSC {
+    color: #ffca35;
+    font-size: 19cqw;
+    font-weight: 1000;
+    line-height: 0.95;
+    letter-spacing: 0.8cqw;
+    transform: rotate(-5deg);
+    -webkit-text-stroke: 0.3cqw #fff1b2;
+
+    text-shadow:
+        0 0.6cqw 0 #d39324,
+        0 1.1cqw 0 #b27520,
+        0 1.7cqw 0 #245b78,
+        0 2.3cqw 0 #16374d;
+}
+
+.logoSubSC {
+    display: inline-block;
+    margin-top: 2.5cqw;
+    padding: 0.8cqw 2.8cqw;
+    background: #163d57;
+    border: 0.3cqw solid #f3c94c;
+    color: #fff1d0;
+    font-family: Arial, sans-serif;
+    font-size: 2.4cqw;
+    font-weight: 900;
+    letter-spacing: 0.4cqw;
+    box-shadow: 0 0.6cqw 0 #102c40;
+}
+
+@keyframes revelarLogoSC {
+    0% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            scale(0.3);
+    }
+
+    65% {
+        opacity: 1;
+        transform:
+            translate(-50%, -50%)
+            scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+}
+
+/* LOCALIZACAO */
+
+#localAberturaSC {
+    position: absolute;
+    left: 4%;
+    bottom: 9%;
+    color: #fff;
+    font-size: 2.6cqw;
+    font-weight: 900;
+    letter-spacing: 0.3cqw;
+    text-shadow: 2px 3px 0 #192d38;
+    pointer-events: none;
+}
+
+/* BOTOES */
+
+#aberturaSC button {
+    position: absolute;
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-weight: 900;
+    border-radius: 5px;
+    color: #fff;
+    background: rgba(16, 37, 52, 0.85);
+    border: 2px solid #ffffff55;
+    box-shadow: none;
+    transform: none;
+    touch-action: manipulation;
+}
+
+#pularAberturaSC {
+    right: 2%;
+    top: 4%;
+    padding: 1cqw 1.4cqw;
+    font-size: 1.5cqw;
+}
+
+#somAberturaSC {
+    left: 2%;
+    top: 4%;
+    padding: 1cqw 1.4cqw;
+    font-size: 1.5cqw;
+}
+
+#aberturaSC #jogarAberturaSC {
+    display: none;
+    left: 50%;
+    bottom: 13%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 1.6cqw 3cqw;
+    color: #fff2cc;
+    background: #17394f;
+    border: 0.3cqw solid #ffda55;
+    font-size: 2.2cqw;
+    letter-spacing: 0.15cqw;
+    box-shadow: 0 0.6cqw 0 #102a3d;
+}
+
+#aberturaSC #jogarAberturaSC.visivelSC {
+    display: block;
+    animation: pulsarSC 1.6s infinite;
+}
+
+@keyframes pulsarSC {
+    0%, 100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+
+    50% {
+        opacity: 0.75;
+        transform: translateX(-50%) scale(1.035);
+    }
+}
+
+/* RODAPE */
+
+#rodapeAberturaSC {
+    position: absolute;
+    bottom: 4%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    font-size: 1.1cqw;
+    letter-spacing: 0.25cqw;
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+}
+
+#rodapeAberturaSC.visivelSC {
+    opacity: 0.8;
+}
+
+/* PROGRESSO */
+
+#progressoAberturaSC {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #ffffff22;
+}
+
+#progressoAberturaSC div {
+    height: 100%;
+    width: 0;
+    background: #ffda55;
+}
+
+#aberturaSC.encerrarSC {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #tituloAberturaSC.revelarSC {
+        animation-duration: 0.01s;
+    }
+
+    #aberturaSC #jogarAberturaSC.visivelSC {
+        animation: none;
+    }
+}

@@ -1,0 +1,427 @@
+
+/* =========================================
+   SUPER CRIA 0.22.0
+   MOBILE EDITION
+   ========================================= */
+
+#girarCelularSC,
+#telaCheiaSC,
+#pausaMobileSC {
+    display: none;
+}
+
+/* =========================================
+   DISPOSITIVOS MOBILE
+   ========================================= */
+
+html.mobileSC,
+html.mobileSC body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+html.mobileSC body {
+    padding: 0 !important;
+    justify-content: center !important;
+    background: #101820;
+    touch-action: auto;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobileSC #game-container {
+    width: 100vw !important;
+    max-width: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+}
+
+.mobileSC #game {
+    width: 100% !important;
+    height: auto !important;
+    touch-action: none;
+}
+
+.mobileSC #seletor08 {
+    display: none !important;
+}
+
+/* =========================================
+   MENU MOBILE
+   ========================================= */
+
+.mobileSC #menu {
+    overflow-y: auto;
+    overflow-x: hidden;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+    padding: 12px;
+    padding-bottom: 60px;
+    justify-content: flex-start;
+}
+
+.mobileSC #menu button {
+    min-height: 44px;
+    touch-action: manipulation;
+}
+
+.mobileSC .menuPrincipal083,
+.mobileSC .painel083 {
+    width: 100%;
+    max-width: 520px;
+    flex-shrink: 0;
+}
+
+.mobileSC .botoesMenu083 {
+    gap: 9px;
+}
+
+.mobileSC .botoesMenu083 button {
+    min-height: 46px;
+    font-size: 13px !important;
+}
+
+.mobileSC #contaSC {
+    overflow-y: auto;
+    touch-action: pan-y;
+}
+
+.mobileSC #contaSC input,
+.mobileSC #menu input,
+.mobileSC #menu select {
+    font-size: 16px !important;
+    touch-action: auto;
+}
+
+.mobileSC #contaSC button {
+    min-height: 44px;
+    touch-action: manipulation;
+}
+
+/* =========================================
+   HUD MOBILE
+   ========================================= */
+
+.mobileSC #hud {
+    padding: 5px 8px;
+    gap: 4px;
+    pointer-events: none;
+}
+
+.mobileSC #hud span {
+    padding: 5px 7px;
+    font-size: clamp(9px, 1.7vw, 14px);
+    white-space: nowrap;
+    border-width: 1px;
+}
+
+.mobileSC #message {
+    top: 15%;
+    font-size: clamp(11px, 2.2vw, 18px);
+    padding: 0 12px;
+}
+
+/* =========================================
+   CONTROLES DA AVENTURA
+   ========================================= */
+
+.mobileSC #controls {
+    display: none !important;
+
+    position: absolute;
+    inset: 0;
+
+    padding: 0;
+    background: transparent;
+
+    z-index: 20;
+
+    pointer-events: none;
+    touch-action: none;
+}
+
+.mobileSC.jogandoMobileSC #controls {
+    display: block !important;
+}
+
+.mobileSC #controls button {
+    position: absolute;
+
+    width: clamp(44px, 9vw, 72px);
+    height: clamp(44px, 9vw, 72px);
+
+    padding: 0;
+
+    border: 2px solid #ffffff80;
+    border-radius: 50%;
+
+    background: #111827a8;
+    color: white;
+
+    font-family: Arial, sans-serif;
+    font-size: clamp(16px, 3vw, 25px);
+    font-weight: bold;
+
+    box-shadow: 0 3px 8px #0005;
+
+    pointer-events: auto;
+    touch-action: none;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.mobileSC #controls button:active {
+    background: #e8bd57cc;
+    color: #17212b;
+    transform: scale(.94);
+}
+
+/* ESQUERDA */
+
+.mobileSC #controls [data-key="ArrowLeft"] {
+    left: 3%;
+    bottom: 5%;
+}
+
+/* DIREITA */
+
+.mobileSC #controls [data-key="ArrowRight"] {
+    left: 15%;
+    bottom: 5%;
+}
+
+/* MANILHA / AGACHAR */
+
+.mobileSC #controls [data-key="ArrowDown"] {
+    left: 9%;
+    bottom: 28%;
+    width: clamp(38px, 7vw, 56px);
+    height: clamp(38px, 7vw, 56px);
+}
+
+/* CORRER */
+
+.mobileSC #controls [data-key="Shift"] {
+    right: 16%;
+    bottom: 5%;
+    font-size: 11px;
+}
+
+/* PULAR */
+
+.mobileSC #controls [data-key="Space"] {
+    right: 3%;
+    bottom: 10%;
+    background: #b48a37c9;
+    border-color: #ffe49a;
+    font-size: 12px;
+}
+
+/* =========================================
+   BOTAO DE TELA CHEIA
+   ========================================= */
+
+.mobileSC #telaCheiaSC {
+    display: block;
+
+    position: fixed;
+
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+
+    z-index: 9995;
+
+    padding: 9px 12px;
+    min-height: 40px;
+
+    border: 1px solid #e6bc56;
+    border-radius: 8px;
+
+    background: #21182f;
+    color: #f4d27c;
+
+    font-size: 11px;
+    box-shadow: none;
+    touch-action: manipulation;
+}
+
+.mobileSC.jogandoMobileSC #telaCheiaSC,
+.mobileSC.contaMobileSC #telaCheiaSC {
+    display: none;
+}
+
+/* =========================================
+   BOTAO DE PAUSA
+   ========================================= */
+
+.mobileSC.jogandoMobileSC #pausaMobileSC {
+    display: block;
+
+    position: absolute;
+    top: 42px;
+    right: 10px;
+
+    z-index: 25;
+
+    width: 44px;
+    height: 40px;
+
+    padding: 0;
+
+    background: #17212bc9;
+    color: white;
+
+    border: 1px solid #ffffff70;
+    border-radius: 8px;
+
+    box-shadow: none;
+    font-size: 19px;
+}
+
+/* =========================================
+   AVISO PARA GIRAR O CELULAR
+   ========================================= */
+
+.mobileSC #girarCelularSC {
+    position: fixed;
+    inset: 0;
+
+    z-index: 99999;
+
+    background: #171323f5;
+
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    text-align: center;
+    gap: 18px;
+
+    padding: 25px;
+
+    color: #f1e6cd;
+}
+
+.mobileSC.girarMobileSC #girarCelularSC {
+    display: flex;
+}
+
+#girarCelularSC .iconeGirarSC {
+    font-size: 65px;
+    animation: girarTelefoneSC 2s infinite;
+}
+
+#girarCelularSC h2 {
+    color: #f4ca63;
+    font-size: 24px;
+}
+
+#girarCelularSC p {
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 300px;
+}
+
+#girarCelularSC button {
+    font-size: 13px;
+    padding: 12px 20px;
+}
+
+@keyframes girarTelefoneSC {
+    0%, 20% {
+        transform: rotate(0deg);
+    }
+
+    60%, 90% {
+        transform: rotate(90deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+/* =========================================
+   CELULAR NA VERTICAL
+   ========================================= */
+
+@media (orientation: portrait) {
+
+    .mobileSC #game-container {
+        height: 100vh !important;
+        height: 100dvh !important;
+    }
+
+    .mobileSC #menu {
+        padding-top: 60px;
+        padding-bottom: 75px;
+    }
+
+    .mobileSC #game {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .mobileSC .editor082 {
+        grid-template-columns: 1fr;
+    }
+
+    .mobileSC .gradeRoupas082 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .mobileSC .rankingOnlineSC {
+        width: 100%;
+        max-height: none;
+        flex-shrink: 0;
+    }
+}
+
+/* =========================================
+   CELULAR NA HORIZONTAL
+   ========================================= */
+
+@media (orientation: landscape) {
+
+    .mobileSC #game-container {
+
+        width: min(
+            100vw,
+            calc(100vh * 16 / 9)
+        ) !important;
+
+        width: min(
+            100vw,
+            calc(100dvh * 16 / 9)
+        ) !important;
+
+        height: auto !important;
+
+        aspect-ratio: 16 / 9;
+    }
+
+    .mobileSC #game {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain;
+    }
+
+    .mobileSC #menu {
+        padding: 8px 15px 50px;
+    }
+
+    .mobileSC .menuPrincipal083 {
+        margin-top: 0;
+    }
+
+    .mobileSC .titulo083 {
+        font-size: 30px;
+    }
+}

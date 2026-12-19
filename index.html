@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Super Cria - As Aventuras do RJ</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="abertura.css">
+<link rel="stylesheet" href="conta.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="final.css">
+<link rel="stylesheet" href="caramelo.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+
+<div id="game-container">
+
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <div id="hud">
+        <span>SUPER CRIA</span>
+        <span id="coins">R$ 0</span>
+        <span id="lives">❤️ 3</span>
+        <span id="world">MUNDO 1-1</span>
+    </div>
+
+    <div id="message"></div>
+
+    <div id="menu">
+        <div class="subtitle">AS AVENTURAS DO RJ</div>
+        <h1>SUPER<br>CRIA</h1>
+        <p>O churrasco já começou, menor!</p>
+        <button onclick="startGame()">PARTIU!</button>
+        <small>
+            ← → Andar | Espaço Pular<br>
+            Shift Correr | ↓ Entrar na manilha
+        </small>
+    </div>
+
+    <div id="controls">
+        <button data-key="ArrowLeft">◀</button>
+        <button data-key="ArrowRight">▶</button>
+        <button data-key="ArrowDown">▼</button>
+        <button data-key="Shift">CORRER</button>
+        <button data-key="Space">PULAR</button>
+    </div>
+
+    <!-- ABERTURA OFICIAL -->
+
+    <div id="aberturaSC">
+
+        <canvas
+            id="canvasAberturaSC"
+            width="960"
+            height="540">
+        </canvas>
+
+        <div id="vinhetaAberturaSC"></div>
+
+        <div id="apresentacaoSC">
+            <span>UMA AVENTURA BRASILEIRA</span>
+        </div>
+
+        <div id="tituloAberturaSC">
+            <div class="logoSuperSC">SUPER</div>
+            <div class="logoCriaSC">CRIA</div>
+            <div class="logoSubSC">
+                AS AVENTURAS DO RJ
+            </div>
+        </div>
+
+        <div id="localAberturaSC"></div>
+
+        <button id="pularAberturaSC">
+            PULAR INTRO »
+        </button>
+
+        <button id="somAberturaSC">
+            ♫ ATIVAR SOM
+        </button>
+
+        <button id="jogarAberturaSC">
+            PRESSIONE PARA COMEÇAR
+        </button>
+
+        <div id="rodapeAberturaSC">
+            UM JOGO INDEPENDENTE BRASILEIRO
+        </div>
+
+        <div id="progressoAberturaSC">
+            <div></div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase-config.js"></script>
+<script src="teclado-conta.js"></script>
+<script src="game.js"></script>
+<script src="comunidade.js"></script>
+<script src="poderes.js"></script>
+<script src="barbearia.js"></script>
+<script src="avenida.js"></script>
+<script src="copacabana.js"></script>
+<script src="personalizacao.js"></script>
+<script src="aventura.js"></script>
+<script src="checkpoints.js"></script>
+<script src="sons.js"></script>
+<script src="maracana.js"></script>
+<script src="segredos.js"></script>
+<script src="minigames/pipas.js"></script>
+<script src="arcade.js"></script>
+<script src="recompensas.js"></script>
+<script src="minigames/barbeiro.js"></script>
+<script src="minigames/brt.js"></script>
+<script src="minigames/brt2.js"></script>
+<script src="minigames/surf.js"></script>
+<script src="minigames/penaltis.js"></script>
+
+<script src="cristo.js"></script>
+<script src="feira.js"></script>
+<script src="inimigos-feira.js"></script>
+<script src="madureira.js"></script>
+<script src="personagens-madureira.js"></script>
+<script src="trilhos.js"></script>
+<script src="personagens-trilhos.js"></script>
+<script src="centro.js"></script>
+<script src="personagens-centro.js"></script>
+<script src="sambodromo.js"></script>
+<script src="personagens-sambodromo.js"></script>
+<script src="minigames/alturas.js"></script>
+<script src="minigames/feira.js"></script>
+<script src="minigames/charme.js"></script>
+<script src="minigames/expresso.js"></script>
+<script src="minigames/saara.js"></script>
+<script src="minigames/bateria.js"></script>
+
+<script src="sons2.js"></script>
+<script src="graficos.js"></script>
+<script src="menu.js"></script>
+<script src="abertura.js"></script>
+<script src="final.js"></script>
+<script src="bags.js"></script>
+<script src="chefao.js"></script>
+<script src="caramelo.js"></script>
+<script src="perfil-online.js"></script>
+<script src="ranking-online.js"></script>
+<script src="auth.js"></script>
+<script src="mobile.js"></script>
+
+</body>
+</html>

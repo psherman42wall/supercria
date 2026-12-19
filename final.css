@@ -1,0 +1,210 @@
+/* SUPER CRIA 0.14.1 - FINAL CINEMATOGRAFICO */
+
+#menu:has(.finalSC) {
+    padding: 0;
+    overflow: auto;
+    background: #142a35;
+}
+
+.finalSC {
+    position: relative;
+    width: 100%;
+    min-height: 100%;
+    overflow: hidden;
+    isolation: isolate;
+    color: #fff;
+    text-align: center;
+}
+
+#canvasFinalSC {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.finalVinhetaSC {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        rgba(8, 20, 30, .25),
+        rgba(8, 20, 30, .65)
+    );
+}
+
+.finalConteudoSC {
+    position: relative;
+    width: min(520px, 92%);
+    margin: auto;
+    padding: 24px 0;
+}
+
+.finalMarcaSC {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #ffe6a3;
+}
+
+#menu .finalTituloSC {
+    font-family: Impact, sans-serif;
+    font-size: clamp(38px, 7vw, 84px);
+    font-style: italic;
+    line-height: .95;
+    color: #ffdc49;
+    margin: 16px 0;
+    text-shadow:
+        3px 3px #ad7c24,
+        6px 6px #247951,
+        9px 9px #122832;
+    animation: entradaFinalSC 1.3s both;
+}
+
+.finalFraseSC {
+    font-size: 14px;
+    color: #fff1c8;
+    letter-spacing: 2px;
+}
+
+.finalResultadosSC {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+    animation: entradaFinalSC 1s 1.5s both;
+}
+
+.finalDadoSC {
+    background: rgba(15, 35, 46, .88);
+    border: 1px solid #819393;
+    border-radius: 8px;
+    padding: 14px 8px;
+}
+
+.finalDadoSC strong {
+    display: block;
+    color: #ffdc66;
+    font-size: clamp(18px, 3vw, 32px);
+    margin-bottom: 5px;
+}
+
+.finalDadoSC span {
+    font-size: 11px;
+    color: #d5e2e5;
+}
+
+.finalBotoesSC {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    animation: entradaFinalSC 1s 3s both;
+}
+
+#menu .finalBotoesSC button {
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    border: 1px solid #718a91;
+    border-radius: 5px;
+    background: #263f4b;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+#menu .finalBotoesSC button:hover {
+    transform: translateY(-2px);
+    background: #3b5b67;
+}
+
+#menu .finalBotoesSC .finalDestaqueSC {
+    background: linear-gradient(
+        #ffe07b,
+        #d6a53d
+    );
+    color: #18282f;
+    font-weight: bold;
+}
+
+#menu .pularFinalSC {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 7px 12px;
+    font-size: 10px;
+    background: #203943;
+    color: #fff;
+    border: 1px solid #718a91;
+    border-radius: 4px;
+    z-index: 5;
+}
+
+.finalCreditosSC {
+    margin-top: 18px;
+    color: #f4e4bd;
+    font-size: 10px;
+    line-height: 1.8;
+    animation: entradaFinalSC 2s 5s both;
+}
+
+.finalSC.finalPulouSC * {
+    animation: none !important;
+}
+
+#game-container:has(.finalSC) #hud,
+#game-container:has(.finalSC) #botaoPausa083,
+#game-container:has(.finalSC) #controls,
+#game-container:has(.finalSC) #message {
+    visibility: hidden;
+}
+
+@keyframes entradaFinalSC {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-height: 500px) {
+    .finalConteudoSC {
+        padding: 10px 0;
+    }
+
+    #menu .finalTituloSC {
+        font-size: 44px;
+        margin: 8px 0;
+    }
+
+    .finalResultadosSC {
+        margin: 10px 0;
+    }
+
+    .finalDadoSC {
+        padding: 7px;
+    }
+
+    #menu .finalBotoesSC button {
+        padding: 7px;
+    }
+
+    .finalCreditosSC {
+        margin-top: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .finalSC * {
+        animation: none !important;
+    }
+}

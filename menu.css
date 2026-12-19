@@ -1,0 +1,380 @@
+
+/* =========================================
+   SUPER CRIA 0.13.1 - NOVO MENU PRINCIPAL
+   ========================================= */
+
+#menu:has(.menuVisual013) {
+    padding: 0;
+    background: #142c39;
+    overflow-y: auto;
+    justify-content: flex-start;
+    touch-action: pan-y;
+}
+
+/* Cenario de fundo */
+
+.fundoMenu013 {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+
+/* Estrutura principal */
+
+.menuPrincipal083.menuVisual013 {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: none;
+    min-height: 100%;
+    margin: 0;
+    padding: 3% 5% 2%;
+
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "logo perfil"
+        "botoes perfil"
+        "rodape rodape";
+
+    column-gap: 10%;
+    row-gap: 12px;
+
+    text-align: left;
+}
+
+/* Logotipo */
+
+.menuVisual013 .logo083 {
+    grid-area: logo;
+    text-align: left;
+    padding: 0 0 12px;
+}
+
+.menuVisual013 .titulo083 {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(32px, 5.5vw, 76px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.05;
+    letter-spacing: 1px;
+    color: #ffd35b;
+
+    -webkit-text-stroke: 1px #fff0a3;
+
+    text-shadow:
+        0 3px #d29a38,
+        0 6px #a36b29,
+        0 9px #244d67,
+        0 12px #102b3d;
+}
+
+.menuVisual013 .sub083 {
+    color: #fff1cf;
+    font-size: clamp(9px, 1.3vw, 16px);
+    letter-spacing: 3px;
+    margin-top: 17px;
+}
+
+.menuVisual013 .slogan083 {
+    color: #9bbbc7;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* Botoes principais */
+
+.menuVisual013 .botoesMenu083 {
+    grid-area: botoes;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+}
+
+#menu .menuVisual013 .botoesMenu083 button {
+    position: relative;
+    min-height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 12px;
+    padding: 11px 15px !important;
+
+    background: #1a3545e8 !important;
+    color: #f3e8d0 !important;
+
+    border: 1px solid #65838e !important;
+    border-left: 4px solid #65838e !important;
+    border-radius: 4px !important;
+
+    font-size: clamp(10px, 1.2vw, 15px) !important;
+    letter-spacing: .5px;
+    text-align: left;
+
+    transition:
+        background .15s,
+        border-color .15s,
+        padding .15s;
+}
+
+#menu .menuVisual013 .botoesMenu083 button:hover:not(:disabled),
+#menu .menuVisual013 .botoesMenu083 button:focus-visible {
+    background: #355669 !important;
+    border-color: #ffd46a !important;
+    padding-left: 22px !important;
+    outline: none;
+}
+
+#menu .menuVisual013 .botoesMenu083 .destaque013 {
+    background: linear-gradient(
+        100deg,
+        #f4cc66,
+        #dca43c
+    ) !important;
+
+    color: #182c37 !important;
+    border-color: #ffe9a5 !important;
+}
+
+#menu .menuVisual013 button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.iconeMenu013 {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.setaMenu013 {
+    margin-left: auto;
+    font-size: 18px;
+}
+
+/* Cartao do personagem */
+
+.menuVisual013 .perfilMenu083 {
+    grid-area: perfil;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 7px;
+    padding: 15px;
+    margin: 0;
+
+    background: linear-gradient(
+        160deg,
+        #1c3949e8,
+        #102630ed
+    );
+
+    border: 1px solid #829b9d;
+    border-top: 3px solid #e8bf60;
+    border-radius: 8px;
+
+    box-shadow: 0 12px 35px #0004;
+    text-align: center;
+    min-width: 0;
+}
+
+.tituloPerfil013 {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #e9c46c;
+}
+
+/* Personagem ampliado */
+
+.menuVisual013 #avatar083 {
+    width: min(200px, 100%);
+    max-height: 190px;
+    object-fit: contain;
+    height: auto;
+    background: transparent;
+    image-rendering: pixelated;
+}
+
+.menuVisual013 .infoPerfil083 {
+    width: 100%;
+    text-align: center;
+    align-items: center;
+}
+
+.menuVisual013 .infoPerfil083 strong {
+    font-size: clamp(19px, 2.5vw, 32px);
+    color: #ffda78;
+}
+
+.menuVisual013 .infoPerfil083 span {
+    font-size: 11px;
+    color: #dce7e8;
+}
+
+.menuVisual013 .infoPerfil083 small {
+    font-size: 10px;
+    color: #b4c8ce;
+}
+
+/* Estatisticas */
+
+.estatisticasMenu013 {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.estatisticaMenu013 {
+    padding: 10px 3px;
+    background: #0d222d99;
+    border: 1px solid #476573;
+    border-radius: 5px;
+}
+
+.estatisticaMenu013 strong {
+    display: block;
+    color: #f3cc67;
+    font-size: clamp(14px, 2vw, 23px);
+}
+
+.estatisticaMenu013 span {
+    display: block;
+    margin-top: 4px;
+    color: #abc2cb;
+    font-size: 9px;
+}
+
+.progressoMenu013 {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.progressoMenu013 small {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #c9d6da;
+}
+
+.trilhoMenu013 {
+    height: 6px;
+    background: #0a1e28;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.trilhoMenu013 div {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #b78a37,
+        #ffe18a
+    );
+}
+
+/* Rodape */
+
+.menuVisual013 .rodape083 {
+    grid-area: rodape;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0;
+    padding-top: 8px;
+    border-top: 1px solid #ffffff25;
+    font-size: 9px;
+    color: #b2c6cf;
+}
+
+/* Esconde a pausa somente no menu principal */
+
+#game-container:has(#menu:not([style*="display: none"]) .menuVisual013)
+#botaoPausa083 {
+    display: none;
+}
+
+#game-container:has(#menu:not([style*="display: none"]) .menuVisual013)
+#hud {
+    visibility: hidden;
+}
+
+/* Telas menores */
+
+@media (max-width: 850px) {
+
+    .menuPrincipal083.menuVisual013 {
+        padding: 3%;
+        column-gap: 5%;
+        row-gap: 5px;
+    }
+
+    .menuVisual013 .botoesMenu083 {
+        gap: 4px;
+    }
+
+    #menu .menuVisual013 .botoesMenu083 button {
+        min-height: 25px;
+        padding: 5px 9px !important;
+        font-size: 10px !important;
+    }
+
+    .menuVisual013 .perfilMenu083 {
+        padding: 8px;
+    }
+
+    .menuVisual013 #avatar083 {
+        max-height: 115px;
+    }
+
+    .menuVisual013 .slogan083 {
+        display: none;
+    }
+
+    .estatisticaMenu013 {
+        padding: 5px 2px;
+    }
+
+    .estatisticaMenu013 span {
+        font-size: 7px;
+    }
+}
+
+@media (max-width: 480px) and (orientation: portrait) {
+
+    .menuPrincipal083.menuVisual013 {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto;
+        grid-template-areas:
+            "logo"
+            "perfil"
+            "botoes"
+            "rodape";
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .menuVisual013 .logo083 {
+        text-align: center;
+    }
+
+    .menuVisual013 .rodape083 {
+        flex-direction: column;
+        text-align: center;
+    }
+}

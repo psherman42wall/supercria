@@ -1,0 +1,22 @@
+/* ==========================================
+   SUPER CRIA - CARAMELO DO TEMPO
+   ========================================== */
+
+#game {
+    transition: filter 0.5s ease;
+}
+
+#game.carameloCongelado {
+    filter:
+        saturate(0.78)
+        contrast(1.04)
+        brightness(1.04);
+}
+
+#game-container:has(
+    #game.carameloCongelado
+) #hud {
+    background: rgba(12, 43, 72, 0.90);
+    border-bottom: 2px solid #8de5ff;
+    color: #c5efff;
+}
